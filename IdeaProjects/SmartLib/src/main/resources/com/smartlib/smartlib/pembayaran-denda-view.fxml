@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox style="-fx-background-color: #f4f5f9;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.smartlib.smartlib.HelloController">
+
+    <VBox prefWidth="240.0" minWidth="240.0" maxWidth="240.0" style="-fx-background-color: white;" spacing="5">
+        <padding><Insets top="30" right="0" bottom="30" left="0"/></padding>
+        <VBox style="-fx-padding: 0 0 30 20;">
+            <Label text="📖 SmartLib" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5a3dff;"/>
+            <Label text="Sistem Perpustakaan" style="-fx-font-size: 12px; -fx-text-fill: gray; -fx-padding: 0 0 0 30;"/>
+        </VBox>
+        <Label text="MENU" style="-fx-font-size: 11px; -fx-text-fill: #a0a0a0; -fx-padding: 0 0 10 20; -fx-font-weight: bold;"/>
+
+        <Button onAction="#goToDashboard" text="🏠  Dashboard" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        <Button onAction="#goToDataBuku" text="📚  Data Buku" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        <Button onAction="#goToDataAnggota" text="👤  Data Anggota" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        <Button onAction="#goToPeminjaman" text="⬅  Peminjaman" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        <Button onAction="#goToPengembalian" text="➡  Pengembalian" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Button onAction="#goToDenda" text="💰  Denda" prefWidth="210" style="-fx-background-color: #6b52d6; -fx-text-fill: white; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-background-radius: 0 25 25 0; -fx-font-weight: bold; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Region VBox.vgrow="ALWAYS" />
+        <VBox style="-fx-padding: 0 20 0 20;">
+            <Button onAction="#goToLogin" text="🚪 Logout" prefWidth="200" style="-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 12 15; -fx-alignment: BASELINE_LEFT; -fx-cursor: hand;"/>
+        </VBox>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS" spacing="20">
+        <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+        <HBox alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="Pembayaran Denda" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <Label text="Dashboard > Denda > Pembayaran Denda" style="-fx-text-fill: gray; -fx-font-size: 12px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button onAction="#goToDenda" text="⬅ Kembali" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 10 20; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox spacing="25" VBox.vgrow="ALWAYS">
+
+            <VBox HBox.hgrow="ALWAYS" spacing="20" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-border-color: #eee;">
+                <Label text="Informasi Denda" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+                <GridPane vgap="15" hgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints prefWidth="150" />
+                        <ColumnConstraints HBox.hgrow="ALWAYS" />
+                    </columnConstraints>
+
+                    <Label text="ID Denda" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label text="#DEN-2024-001" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Anggota" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label text="Budi Santoso" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Buku" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label text="Bumi (Tere Liye)" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Tgl Kembali Seharusnya" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Label text="22/05/2024" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Tgl Kembali Aktual" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <Label text="24/05/2024" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                    <Label text="Terlambat (Hari)" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                    <Label text="2 Hari" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                    <Label text="Total Denda" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                    <Label text="Rp 1.800" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                    <Label text="Status" style="-fx-text-fill: gray;" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                    <Label text="Belum Dibayar" style="-fx-text-fill: #e53e3e; -fx-font-weight: bold; -fx-background-color: #fff5f5; -fx-padding: 3 8; -fx-background-radius: 5;" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+                </GridPane>
+            </VBox>
+
+            <VBox prefWidth="400" spacing="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 12; -fx-border-color: #eee;">
+                <Label text="Pembayaran" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+
+                <VBox spacing="8">
+                    <Label text="Jumlah Bayar" style="-fx-font-weight: bold;"/>
+                    <TextField promptText="Rp 1.800" style="-fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-radius: 8;"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Tanggal Bayar" style="-fx-font-weight: bold;"/>
+                    <DatePicker prefWidth="400" style="-fx-border-color: #ddd; -fx-border-radius: 8;"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Metode Pembayaran" style="-fx-font-weight: bold;"/>
+                    <ComboBox promptText="Pilih Metode" prefWidth="400" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 5;"/>
+                </VBox>
+
+                <VBox spacing="8">
+                    <Label text="Keterangan (Opsional)" style="-fx-font-weight: bold;"/>
+                    <TextArea prefRowCount="3" promptText="Masukkan keterangan..." style="-fx-border-color: #ddd; -fx-border-radius: 8;"/>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+                <Button onAction="#goToDenda" text="Konfirmasi Pembayaran" prefWidth="400" style="-fx-background-color: #6b52d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </VBox>
+
+        </HBox>
+    </VBox>
+</HBox>

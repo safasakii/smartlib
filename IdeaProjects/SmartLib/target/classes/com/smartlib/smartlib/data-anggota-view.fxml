@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox style="-fx-background-color: #f4f5f9;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.smartlib.smartlib.HelloController">
+
+    <VBox prefWidth="240.0" minWidth="240.0" maxWidth="240.0" style="-fx-background-color: white;" spacing="5">
+        <padding><Insets top="30" right="0" bottom="30" left="0"/></padding>
+
+        <VBox style="-fx-padding: 0 0 30 20;">
+            <Label text="📖 SmartLib" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #5a3dff;"/>
+            <Label text="Sistem Perpustakaan" style="-fx-font-size: 12px; -fx-text-fill: gray; -fx-padding: 0 0 0 30;"/>
+        </VBox>
+
+        <Label text="MENU" style="-fx-font-size: 11px; -fx-text-fill: #a0a0a0; -fx-padding: 0 0 10 20; -fx-font-weight: bold;"/>
+
+        <Button onAction="#goToDashboard" text="🏠  Dashboard" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Button onAction="#goToDataBuku" text="📚  Data Buku" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Button onAction="#goToDataAnggota" text="👤  Data Anggota" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Button onAction="#goToPeminjaman" text="⬅  Peminjaman" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Button onAction="#goToPengembalian" text="➡  Pengembalian" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Button onAction="#goToDenda" text="💰  Denda" prefWidth="210" style="-fx-background-color: transparent; -fx-text-fill: #555; -fx-alignment: BASELINE_LEFT; -fx-padding: 12 15 12 20; -fx-font-size: 14px; -fx-cursor: hand;"/>
+
+        <Region VBox.vgrow="ALWAYS" />
+
+        <VBox style="-fx-padding: 0 20 0 20;">
+            <Button onAction="#goToLogin" text="🚪 Logout" prefWidth="200" style="-fx-background-color: transparent; -fx-border-color: #ddd; -fx-border-radius: 8; -fx-padding: 12 15; -fx-alignment: BASELINE_LEFT; -fx-cursor: hand;"/>
+        </VBox>
+    </VBox>
+
+    <VBox HBox.hgrow="ALWAYS" spacing="20">
+        <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+        <HBox alignment="CENTER_LEFT">
+            <VBox>
+                <Label text="Data Anggota" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #333;"/>
+                <Label text="Dashboard > Data Anggota" style="-fx-text-fill: gray; -fx-font-size: 12px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="+ Tambah Anggota" style="-fx-background-color: #6b52d6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 12; -fx-border-color: #eee; -fx-border-radius: 12;" spacing="15" VBox.vgrow="ALWAYS">
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <TextField promptText="🔍 Cari anggota..." prefWidth="300" style="-fx-padding: 10; -fx-background-radius: 8; -fx-border-color: #ddd; -fx-border-radius: 8;"/>
+                <Button style="-fx-background-color: #6b52d6; -fx-text-fill: white; -fx-padding: 10 15; -fx-background-radius: 8; -fx-cursor: hand;" text="Cari"/>
+            </HBox>
+
+            <TableView VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #eee;">
+
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+
+                <columns>
+                    <TableColumn text="No" prefWidth="50" style="-fx-alignment: CENTER;"/>
+                    <TableColumn text="Nama" prefWidth="250"/>
+                    <TableColumn text="Email" prefWidth="200"/>
+                    <TableColumn text="No. HP" prefWidth="150" style="-fx-alignment: CENTER;"/>
+                    <TableColumn text="Aksi" prefWidth="120" style="-fx-alignment: CENTER;"/>
+                </columns>
+            </TableView>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="Tampilkan" style="-fx-text-fill: gray;"/>
+                <ComboBox promptText="10" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-border-radius: 5;" prefWidth="70"/>
+                <Label text="data per halaman" style="-fx-text-fill: gray;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox spacing="5" alignment="CENTER">
+                    <Button text="&lt;" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-cursor: hand;"/>
+                    <Button text="1" style="-fx-background-color: #f1edff; -fx-text-fill: #6b52d6; -fx-font-weight: bold; -fx-border-color: #6b52d6; -fx-border-radius: 3;"/>
+                    <Button text="2" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-cursor: hand;"/>
+                    <Button text="3" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-cursor: hand;"/>
+                    <Button text="&gt;" style="-fx-background-color: white; -fx-border-color: #ddd; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+
+        </VBox>
+    </VBox>
+</HBox>
